@@ -3,7 +3,7 @@ import { useParams } from "wouter";
 import { useBusiness } from "@/hooks/use-businesses";
 import { useSurveys } from "@/hooks/use-surveys";
 import { useSubmitResponse } from "@/hooks/use-responses";
-import { Star, MessageSquare, Send, CheckCircle2 } from "lucide-react";
+import { Star, MessageSquare, Send, CheckCircle2, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
