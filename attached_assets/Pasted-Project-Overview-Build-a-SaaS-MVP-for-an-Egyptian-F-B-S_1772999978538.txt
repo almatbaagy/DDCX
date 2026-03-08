@@ -1,0 +1,57 @@
+Project Overview:
+Build a SaaS MVP for an Egyptian F&B Survey System called "InsightTable", our company called DDCX. 
+It's a multi-tenant platform where business owners create surveys, collect customer feedback, and view analytics. Customers submit feedback via mobile-optimized forms. Admins manage businesses. Key features include survey building, analytics dashboards, feedback feeds, QR code generation, WhatsApp alerts, and automated email digests. Target: Scalable, secure, and Arabic-friendly (RTL support).
+
+Database Schema (Prisma):
+Create the following models with relationships:
+
+Admin: id, email, password, role.
+Owner: id, email, password, businessId (FK).
+Business: id, name, qrCodeUrl, whatsappNumber, alertThreshold (e.g., 3 for low ratings), suspended (boolean).
+Survey: id, businessId (FK), categories (JSON: e.g., {food: true, service: true, ...}), successAction (JSON: {type: 'google'|'whatsapp', url}).
+Response: id, surveyId (FK), ratings (JSON: {food: 4, service: 5, ...}), feedback (text), sentiment (enum: Positive/Negative), submittedAt.
+Alert: id, businessId (FK), responseId (FK), type (whatsapp), sent (boolean).
+Digest: id, businessId (FK), period (daily/weekly), summary (JSON: totals, averages), sentAt.
+Backend Requirements (NestJS):
+
+Authentication: JWT-based for admins/owners. Use guards for multi-tenancy.
+APIs:
+Owners: CRUD for surveys, get responses/analytics, generate QR PDF, toggle alerts.
+Customers: Submit feedback (POST /feedback), redirect to success action.
+Admins: List businesses, suspend/unsuspend, view stats.
+Analytics: Aggregate total reviews, avg ratings, trends (use SQL queries).
+Integrations:
+Sentiment analysis: Simple rule-based (e.g., if avg rating < 3, Negative).
+WhatsApp: Send alerts for low ratings using Twilio.
+Email: Cron job for weekly digests (e.g., "Good News: 50 positive reviews this week").
+QR Codes: Generate unique URLs (e.g., /feedback/{businessId}), embed in PDF.
+Security: Rate limiting, input validation, encrypt WhatsApp numbers.
+Jobs/Queues: Use @nestjs/schedule for digests and alerts.
+Frontend Requirements (Next.js):
+
+Owner Portal:
+Survey Builder: Page with toggles for 5 categories (Food, Service, Cleanliness, Value, Atmosphere) and success action selector (Google Maps URL or WhatsApp link).
+Dashboard: Cards for Total Reviews, Avg Rating; line chart for trends.
+Feed: List of recent responses with sentiment tags and ratings.
+Settings: Toggle WhatsApp alerts, generate QR PDF download.
+Customer Form: Mobile page (/feedback/{businessId}) with star ratings per category, feedback textarea, submit button. Post-submit: Show "Review on Google" (if positive) or "Speak to Manager" WhatsApp button.
+Admin Portal: Table of businesses (name, review count, suspend toggle).
+UI/UX: Clean, minimalist; responsive; Arabic RTL. Use icons for ratings.
+Deployment & Setup:
+
+Initialize project with npx create-nestjs-app backend and npx create-next-app frontend.
+Set up Prisma: npx prisma init, define schema, run migrations.
+Configure environment variables for APIs (Twilio, Google, SendGrid).
+Deploy backend to AWS Lambda/EC2; frontend to Vercel.
+Add CI/CD with GitHub Actions.
+Test: Unit tests for APIs, E2E for forms.
+Agent Instructions:
+
+Start by setting up the project structure and database.
+Build backend APIs first (auth, surveys, responses).
+Then frontend components (forms, dashboards).
+Integrate features step-by-step (e.g., QR generation, WhatsApp).
+Ensure mobile optimization and Arabic support.
+Provide code snippets, file structures, and testing commands.
+Handle errors gracefully and suggest improvements.
+Begin building the project based on this prompt. If unclear, ask for clarification.
